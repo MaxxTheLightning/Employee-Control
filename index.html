@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button id="prevMonth">&#9664;</button>
+      <span id="currentMonth"></span>
+      <button id="nextMonth">&#9654;</button>
+    </div>
+
+    <div id="timelineContainer">
+      <table id="timelineTable">
+        <thead id="timelineHead"></thead>
+        <tbody id="timelineBody"></tbody>
+      </table>
+      <button id="addEmployee">Add employee</button>
+    </div>
+
+    <div id="taskSection">
+      <h2>Unassigned Tasks</h2>
+      <button id="addTask">Add task</button>
+      <div id="taskList"></div>
+    </div>
+  </div>
+  <!-- Модальное окно -->
+  <div id="taskModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>New Task</h2>
+      <label>
+        Task name:
+        <input type="text" id="taskName" placeholder="Enter task name">
+      </label>
+      <label>
+        Task duration (days):
+        <input type="number" id="taskDays" min="1" placeholder="1">
+      </label>
+      <label>
+        Task color:
+        <input type="text" id="taskColor" placeholder="e.g. red or #ff0000">
+      </label>
+      <button id="createTask">Create task</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

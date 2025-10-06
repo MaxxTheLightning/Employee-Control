@@ -1,0 +1,197 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f4f4f4;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.header button {
+  font-size: 18px;
+}
+
+#timelineContainer {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+#timelineTable {
+  border-collapse: collapse;
+  table-layout: fixed;
+  position: relative;
+  z-index: 0;
+}
+
+#timelineHead th, #timelineBody td {
+  border: 1px solid #ccc;
+  width: 35px;
+  height: 30px;
+  box-sizing: border-box;
+  text-align: center;
+  vertical-align: middle;
+  background: white;
+  position: relative;
+  overflow: visible;
+}
+
+#timelineHead .weekend, #timelineBody .weekend {
+  background: #eee;
+}
+
+.employee-label {
+  width: 100px;
+  text-align: left;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+#addEmployee {
+  margin-top: 10px;
+}
+
+#taskSection {
+  margin-top: 40px;
+}
+
+/* Задачи в списке (нераспределённые) должны стоять в ряд */
+#taskList .task {
+  position: relative;
+  width: auto;
+  min-width: 100px;
+  padding: 5px 10px;
+  height: auto;
+  line-height: normal;
+  cursor: grab;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #fff;
+  z-index: 1;
+}
+
+.task {
+  position: absolute; /* пусть остаётся */
+  padding: 5px;
+  color: white;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  position: absolute;
+  z-index: 5;
+  height: 30px;
+  line-height: 30px;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  width: 100%; /* чтобы занимало всю ширину ячейки */
+}
+
+#timelineBody td {
+  position: relative; /* ДОБАВЬ ЭТО */
+}
+
+/* Задачи, помещённые в ячейку календаря, остаются "растянутыми" */
+#timelineBody td .task {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  line-height: 30px;
+  z-index: 5;
+}
+
+.drag-over {
+  outline: 2px dashed #666;
+  background-color: #e0e0e0;
+}
+
+/* Create Task Modal */
+
+/* --- Модальное окно --- */
+.modal {
+  display: none; /* Скрыто по умолчанию */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.modal-content label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 5px;
+}
+
+.modal-content input {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-content button {
+  margin-top: 10px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.modal-content button:hover {
+  background: #45a049;
+}
+
+.close {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+}
+
+.close:hover {
+  color: #000;
+}
