@@ -28,26 +28,80 @@
       <div id="taskList"></div>
     </div>
   </div>
-  <!-- Модальное окно -->
+
+  <!-- Модальное окно для создания задачи -->
   <div id="taskModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
       <h2>New Task</h2>
-      <label>
-        Task name:
+      <label>Task name:
         <input type="text" id="taskName" placeholder="Enter task name">
       </label>
-      <label>
-        Task duration (days):
+      <label>Task duration (days):
         <input type="number" id="taskDays" min="1" placeholder="1">
       </label>
-      <label>
-        Task color:
+      <label>Task color:
         <input type="text" id="taskColor" placeholder="e.g. red or #ff0000">
+      </label>
+      <label>Details (optional):
+        <textarea id="taskDetails" rows="3" placeholder="Additional info..."></textarea>
       </label>
       <button id="createTask">Create task</button>
     </div>
   </div>
+
+  <!-- Модальное окно просмотра/редактирования -->
+  <div id="viewModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="edit">&#9998;</span>
+        <span class="close">&times;</span>
+      </div>
+      <h2 id="viewTitle"></h2>
+      <p><b>Duration:</b> <span id="viewDays"></span> day(s)</p>
+      <p><b>Color:</b> <span id="viewColor"></span></p>
+      <p><b>Details:</b></p>
+      <p id="viewDetails"></p>
+      <div id="editSection" style="display:none;">
+        <hr>
+        <label>Task name:
+          <input type="text" id="editName">
+        </label>
+        <label>Duration (days):
+          <input type="number" id="editDays" min="1">
+        </label>
+        <label>Color:
+          <input type="text" id="editColor">
+        </label>
+        <label>Details:
+          <textarea id="editDetails" rows="3"></textarea>
+        </label>
+        <button id="saveEdit">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно для добавления сотрудника -->
+  <div id="employeeModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>New Employee</h2>
+      <label>Фамилия:
+        <input type="text" id="empSurname" placeholder="Введите фамилию">
+      </label>
+      <label>Имя:
+        <input type="text" id="empName" placeholder="Введите имя">
+      </label>
+      <label>Отчество:
+        <input type="text" id="empPatronymic" placeholder="Введите отчество">
+      </label>
+      <label>Должность:
+        <input type="text" id="empPosition" placeholder="Введите должность">
+      </label>
+      <button id="createEmployee">Add Employee</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
