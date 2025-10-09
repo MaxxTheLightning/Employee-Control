@@ -69,7 +69,9 @@ function renderMonth() {
   employees.forEach(emp => {
     const row = document.createElement("tr");
     const label = document.createElement("td");
-    label.innerText = emp.displayName || emp.name;
+    label.innerHTML = `<span class="employee-link" data-empid="${employees.indexOf(emp)}">
+  ${emp.displayName || emp.name}
+</span>`; 
     label.className = "employee-label";
     row.appendChild(label);
 
@@ -131,13 +133,21 @@ function renderMonth() {
     }
 
     body.appendChild(row);
+
+    // Добавляем обработчик клика по имени сотрудника
+    setTimeout(() => {
+      document.querySelectorAll(".employee-link").forEach(el => {
+        el.onclick = () => openEmployeeViewModal(parseInt(el.dataset.empid));
+      });
+    }, 0);
+
   });
 }
 
 // --------------------- СОЗДАНИЕ СОТРУДНИКА (модалка) ---------------------
 const employeeModal = document.getElementById("employeeModal");
 const openEmployeeModal = () => {
-  ["empSurname", "empName", "empPatronymic", "empPosition"].forEach(id => {
+  ["empSurname", "empName", "empPatronymic", "empPosition", "empNotes"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -163,6 +173,7 @@ if (createEmpBtn) {
     const name = (document.getElementById("empName")?.value || "").trim();
     const patronymic = (document.getElementById("empPatronymic")?.value || "").trim();
     const position = (document.getElementById("empPosition")?.value || "").trim();
+    const notes = document.getElementById("empNotes").value.trim();
 
     if (!surname || !name || !position) {
       alert("Пожалуйста, заполните фамилию, имя и должность!");
@@ -170,7 +181,7 @@ if (createEmpBtn) {
     }
 
     const shortName = `${surname} ${name.charAt(0)}.`;
-    employees.push({ surname, name, patronymic, position, displayName: shortName });
+    employees.push({ surname, name, patronymic, position, notes, displayName: shortName });
     renderMonth();
     closeEmployeeModal();
   };
@@ -178,6 +189,23 @@ if (createEmpBtn) {
 
 // --------------------- СОЗДАНИЕ ЗАДАЧИ (модалка) ---------------------
 const taskModal = document.getElementById("taskModal");
+
+// ---------- выбор цвета ----------
+let selectedColor = null;
+
+function setupColorPicker() {
+  const colorOptions = document.querySelectorAll("#colorPicker .color-option");
+  colorOptions.forEach(option => {
+    option.addEventListener("click", () => {
+      colorOptions.forEach(o => o.classList.remove("selected"));
+      option.classList.add("selected");
+      selectedColor = option.dataset.color;
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", setupColorPicker);
+
 const openCreateModal = () => {
   ["taskName", "taskDays", "taskColor", "taskDetails"].forEach(id => {
     const el = document.getElementById(id);
@@ -201,7 +229,7 @@ if (createTaskBtn) {
   createTaskBtn.onclick = () => {
     const title = (document.getElementById("taskName")?.value || "").trim();
     const days = parseInt(document.getElementById("taskDays")?.value || "", 10);
-    const color = (document.getElementById("taskColor")?.value || "").trim();
+    const color = selectedColor;
     const details = (document.getElementById("taskDetails")?.value || "").trim();
 
     if (!title || isNaN(days) || days <= 0 || !color) {
@@ -214,6 +242,9 @@ if (createTaskBtn) {
     document.getElementById("taskList").appendChild(taskEl);
     tasks.push({ id: taskId, title, days, color, details });
     closeCreateModal();
+    selectedColor = null;
+    document.querySelectorAll("#colorPicker .color-option")
+      .forEach(o => o.classList.remove("selected"));
   };
 }
 
@@ -331,6 +362,68 @@ function openViewModal(taskId) {
     editSection.style.display = "none";
 
     renderMonth();
+  };
+}
+
+// ===== ПРОСМОТР / РЕДАКТИРОВАНИЕ СОТРУДНИКА =====
+function openEmployeeViewModal(index) {
+  const emp = employees[index];
+  if (!emp) return;
+
+  const modal = document.getElementById("employeeViewModal");
+  const editSection = document.getElementById("empEditSection");
+  editSection.style.display = "none";
+
+  // Заполняем информацию
+  document.getElementById("viewEmpSurname").innerText = emp.surname || "—";
+  document.getElementById("viewEmpName").innerText = emp.name || "—";
+  document.getElementById("viewEmpPatronymic").innerText = emp.patronymic || "—";
+  document.getElementById("viewEmpPosition").innerText = emp.position || "—";
+  document.getElementById("viewEmpNotes").innerText = emp.notes || "—";
+
+  modal.style.display = "flex";
+
+  const closeBtn = modal.querySelector(".close");
+  const editBtn = modal.querySelector(".edit");
+  const saveBtn = document.getElementById("saveEmpEdit");
+
+  // Закрыть
+  closeBtn.onclick = () => modal.style.display = "none";
+  window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+
+  // Включить редактирование
+  editBtn.onclick = () => {
+    editSection.style.display = "block";
+    document.getElementById("editEmpSurname").value = emp.surname || "";
+    document.getElementById("editEmpName").value = emp.name || "";
+    document.getElementById("editEmpPatronymic").value = emp.patronymic || "";
+    document.getElementById("editEmpPosition").value = emp.position || "";
+    document.getElementById("editEmpNotes").value = emp.notes || "";
+  };
+
+  // Сохранить изменения
+  saveBtn.onclick = () => {
+    const newSurname = document.getElementById("editEmpSurname").value.trim();
+    const newName = document.getElementById("editEmpName").value.trim();
+    const newPatronymic = document.getElementById("editEmpPatronymic").value.trim();
+    const newPosition = document.getElementById("editEmpPosition").value.trim();
+    const newNotes = document.getElementById("editEmpNotes").value.trim();
+
+    if (!newSurname || !newName || !newPosition) {
+      alert("Фамилия, имя и должность обязательны!");
+      return;
+    }
+
+    // Обновляем данные сотрудника
+    emp.surname = newSurname;
+    emp.name = newName;
+    emp.patronymic = newPatronymic;
+    emp.position = newPosition;
+    emp.notes = newNotes;
+    emp.displayName = `${newSurname} ${newName.charAt(0)}.`;
+
+    renderMonth(); // перерисовать таблицу, чтобы обновилось имя
+    modal.style.display = "none";
   };
 }
 

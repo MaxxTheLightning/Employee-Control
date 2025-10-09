@@ -34,21 +34,30 @@
     <div class="modal-content">
       <span class="close">&times;</span>
       <h2>New Task</h2>
-      <label>Task name:
-        <input type="text" id="taskName" placeholder="Enter task name">
-      </label>
-      <label>Task duration (days):
-        <input type="number" id="taskDays" min="1" placeholder="1">
-      </label>
-      <label>Task color:
-        <input type="text" id="taskColor" placeholder="e.g. red or #ff0000">
-      </label>
-      <label>Details (optional):
-        <textarea id="taskDetails" rows="3" placeholder="Additional info..."></textarea>
-      </label>
-      <button id="createTask">Create task</button>
+  
+      <label>Task name:</label>
+      <input type="text" id="taskName" placeholder="Enter name">
+  
+      <label>Task duration in days:</label>
+      <input type="number" id="taskDays" placeholder="Days" min="1">
+  
+      <label>Task color:</label>
+      <div id="colorPicker" class="color-picker">
+        <div class="color-option" data-color="#ff4d4d" style="background:#ff4d4d"></div>
+        <div class="color-option" data-color="#ffd966" style="background:#ffd966"></div>
+        <div class="color-option" data-color="#93c47d" style="background:#93c47d"></div>
+        <div class="color-option" data-color="#6fa8dc" style="background:#6fa8dc"></div>
+        <div class="color-option" data-color="#ea9999" style="background:#ea9999"></div>
+        <div class="color-option" data-color="#f6b26b" style="background:#f6b26b"></div>
+      </div>
+  
+      <label>Подробнее:</label>
+      <textarea id="taskDetails" placeholder="Optional description"></textarea>
+  
+      <button id="createTask">Create Task</button>
     </div>
   </div>
+  
 
   <!-- Модальное окно просмотра/редактирования -->
   <div id="viewModal" class="modal">
@@ -98,7 +107,48 @@
       <label>Должность:
         <input type="text" id="empPosition" placeholder="Введите должность">
       </label>
+      <label>Заметки:</label>
+        <textarea id="empNotes" placeholder="Дополнительная информация (по желанию)"></textarea>
       <button id="createEmployee">Add Employee</button>
+    </div>
+  </div>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО ПРОСМОТРА/РЕДАКТИРОВАНИЯ СОТРУДНИКА ===== -->
+  <div id="employeeViewModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="edit">✏️</span>
+        <span class="close">&times;</span>
+      </div>
+
+      <h2 id="empViewTitle">Информация о сотруднике</h2>
+
+      <div id="empViewInfo">
+        <p><strong>Фамилия:</strong> <span id="viewEmpSurname"></span></p>
+        <p><strong>Имя:</strong> <span id="viewEmpName"></span></p>
+        <p><strong>Отчество:</strong> <span id="viewEmpPatronymic"></span></p>
+        <p><strong>Должность:</strong> <span id="viewEmpPosition"></span></p>
+        <p><strong>Заметки:</strong> <span id="viewEmpNotes"></span></p>
+      </div>
+
+      <div id="empEditSection" style="display: none; margin-top: 15px;">
+        <label>Фамилия:</label>
+        <input type="text" id="editEmpSurname">
+
+        <label>Имя:</label>
+        <input type="text" id="editEmpName">
+
+        <label>Отчество:</label>
+        <input type="text" id="editEmpPatronymic">
+
+        <label>Должность:</label>
+        <input type="text" id="editEmpPosition">
+
+        <label>Заметки:</label>
+        <textarea id="editEmpNotes"></textarea>
+
+        <button id="saveEmpEdit">Сохранить изменения</button>
+      </div>
     </div>
   </div>
 
