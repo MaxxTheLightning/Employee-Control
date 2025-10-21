@@ -68,6 +68,10 @@ function renderMonth() {
 
   employees.forEach(emp => {
     const row = document.createElement("tr");
+    if (emp.isSick)
+    {
+      row.classList.add("sick");
+    }
     const label = document.createElement("td");
     label.innerHTML = `<span class="employee-link" data-empid="${employees.indexOf(emp)}">
   ${emp.displayName || emp.name}
@@ -424,6 +428,40 @@ function openEmployeeViewModal(index) {
 
     renderMonth(); // перерисовать таблицу, чтобы обновилось имя
     modal.style.display = "none";
+  };
+
+  const sickBtn = document.getElementById("toggleSickButton");
+
+  if (emp.isSick)
+    {
+      sickBtn.classList.add("sick");
+      sickBtn.textContent = "Болеет";
+    }
+    else
+    {
+      sickBtn.classList.remove("sick");
+      sickBtn.textContent = "Не болеет";
+    }
+
+  // Устанавливаем визуальное состояние
+  if (emp.isSick) sickBtn.classList.add("sick");
+  else sickBtn.classList.remove("sick");
+
+  // Обработчик переключения
+  sickBtn.onclick = () => {
+    emp.isSick = !emp.isSick;
+
+    if (emp.isSick)
+    {
+      sickBtn.classList.add("sick");
+      sickBtn.textContent = "Болеет";
+    }
+    else
+    {
+      sickBtn.classList.remove("sick");
+      sickBtn.textContent = "Не болеет";
+    }
+    renderMonth(); // обновить отображение строки сотрудника
   };
 }
 
